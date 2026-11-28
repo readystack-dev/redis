@@ -4,7 +4,7 @@
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cvendor
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates build-essential pkg-config libssl-dev ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch 8.10.3 -q https://github.com/redis/redis . && test "$(git rev-parse HEAD)" = 1a2574ce1551d3de6e0b4a56756c0fdbc6659e4f
+RUN git clone --depth 1 --branch 8.12.0 -q https://github.com/redis/redis . && test "$(git rev-parse HEAD)" = 215f2e33da9dfb2e0783cdd3a7acd29f8f6e9dd2
 RUN rm -rf .git
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS builddebvendor
 ENV DEBIAN_FRONTEND=noninteractive
