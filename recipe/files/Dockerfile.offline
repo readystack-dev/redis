@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic C build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases; vendored source (in-tree deps) + extra build debs + runtime debs from Dockerfile.vendor.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cbuild
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cbuild
 # dpkg-install the vendored EXTRA build debs (pkg-config/libssl-dev/...) — gcc/make are in the builder.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/redis-src/ .
-ARG SOURCE_DATE_EPOCH=1795503716
+ARG SOURCE_DATE_EPOCH=1796194280
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 ENV BUILD_TLS=yes
 RUN make -j"$(nproc)" BUILD_TLS=yes
@@ -27,11 +27,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795503716
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796194280
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795503716
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796194280
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'redis:x:999:999::/data:/bin/sh\n' >> /rootfs/etc/passwd && printf 'redis:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/data /rootfs/etc/redis && chown -R 999:999 /rootfs/data /rootfs/etc/redis
@@ -52,16 +52,21 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795503716
+ARG SOURCE_DATE_EPOCH=1796194280
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PATH=/opt/redis/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.title="Redis"
-LABEL org.opencontainers.image.source="https://github.com/redis/redis"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/redis"
 LABEL org.opencontainers.image.description="Redis 8.12.0 in-memory key-value data store (core OSS, AGPLv3)"
-LABEL org.opencontainers.image.version="8.12.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="8.12.0-CE-ubuntu24.04-r2"
 LABEL com.readystack.license.disclosure="This image includes Redis (https://github.com/redis/redis) 8.12.0, distributed under the GNU AGPL-3.0-only option of the Redis 8.x tri-license (RSALv2/SSPLv1/AGPLv3). No modifications have been made to the Redis source code; security patches are applied only via vendored updates to upstream-published apt dependencies (unmodified). This is core Redis OSS only -- the bundled Query Engine modules and the proprietary Intel SVS optimizations are not included. ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
 LABEL org.opencontainers.image.revision="215f2e33da9dfb2e0783cdd3a7acd29f8f6e9dd2"
+LABEL readystack.upstream.source="https://github.com/redis/redis"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/redis"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/redis#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 HEALTHCHECK --interval=5s --timeout=120s --start-period=5s \
   CMD if [ -n "$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$REDIS_PASSWORD"; fi; case "$(redis-cli -h 127.0.0.1 -p 6379 ping)" in PONG) ;; *) exit 1 ;; esac || exit 1
 USER redis
