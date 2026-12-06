@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796194280,
-    "tree_hash": "sha256:ef9dc65469332bcbc73ecad4075f08359896fc3f29b56c6405bb25983dc07e2e"
+    "source_date_epoch": 1796437684,
+    "tree_hash": "sha256:4379bdd04e8b86dcfcef62c2aa0f1691026fd45a563b8bbcf8275bde41f65ab2"
   },
   "probe": {
     "exec": "if [ -n \"$REDIS_PASSWORD\" ]; then export REDISCLI_AUTH=\"$REDIS_PASSWORD\"; fi; case \"$(redis-cli -h 127.0.0.1 -p 6379 ping)\" in PONG) ;; *) exit 1 ;; esac",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:cc004c78f142351d64721178f9ebe13539b2180cb89f4c90f934e14a78268d8f",
-    "image_manifest_digest": "sha256:556888386c05b859a4efeab4d67be5aef4c741d224d7f606cf60f8536878f687",
-    "name": "docker.io/readystack/redis:8.12.0-CE-ubuntu24.04-r2"
+    "config_digest": "sha256:f0a21b1d177592c270b74a3bfd54a4bcf645a346b80c260b563f835725c8cf24",
+    "image_manifest_digest": "sha256:d2ef2e596d6f97d90ab347e735796c34214f8a7be73571c47b014a0bedee4b80",
+    "name": "docker.io/readystack/redis:8.12.1-CE-ubuntu24.04-r1"
   }
 }

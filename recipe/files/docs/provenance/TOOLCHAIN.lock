@@ -29,7 +29,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1409,
+  "chain_id": 1484,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -96,15 +96,15 @@
     ],
     "build_system": "make",
     "builder_image": "ubuntu:24.04",
-    "commit": "215f2e33da9dfb2e0783cdd3a7acd29f8f6e9dd2",
-    "commit_epoch": 1795350804,
+    "commit": "ee35d3c2accbd98d304b2720cca576ea4ec88f9f",
+    "commit_epoch": 1796398074,
     "install_prefix": "/opt/redis",
-    "ref": "8.12.0",
+    "ref": "8.12.1",
     "repo": "https://github.com/redis/redis",
-    "source_date_epoch": 1796194280,
+    "source_date_epoch": 1796437684,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 8.12.0-CE-ubuntu24.04-r2 was cut (2026-12-02T06:51:20Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 215f2e33da9d, dated 2026-11-22T12:33:24Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 8.12.1-CE-ubuntu24.04-r1 was cut (2026-12-05T02:28:04Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ee35d3c2accb, dated 2026-12-04T15:27:54Z (source.commit_epoch).",
     "vendored_deps": true
   },
-  "version": "8.12.0"
+  "version": "8.12.1"
 }

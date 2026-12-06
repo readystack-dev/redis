@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "redis",
   "repo": "https://github.com/redis/redis",
-  "ref": "8.12.0",
-  "commit": "215f2e33da9dfb2e0783cdd3a7acd29f8f6e9dd2",
+  "ref": "8.12.1",
+  "commit": "ee35d3c2accbd98d304b2720cca576ea4ec88f9f",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,
