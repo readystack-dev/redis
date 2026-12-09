@@ -14,6 +14,11 @@
       "min_version": "10.42-4ubuntu2.2",
       "package": "libpcre2-8-0",
       "reason": "CVE-2026-103111, CVE-2026-86145, CVE-2026-89156, CVE-2026-89157 \u2026: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
     }
   ],
   "binaries_from_source": [
@@ -29,7 +34,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1484,
+  "chain_id": 1563,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -101,9 +106,9 @@
     "install_prefix": "/opt/redis",
     "ref": "8.12.1",
     "repo": "https://github.com/redis/redis",
-    "source_date_epoch": 1796437684,
+    "source_date_epoch": 1796829787,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 8.12.1-CE-ubuntu24.04-r1 was cut (2026-12-05T02:28:04Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ee35d3c2accb, dated 2026-12-04T15:27:54Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 8.12.1-CE-ubuntu24.04-r2 was cut (2026-12-09T15:23:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ee35d3c2accb, dated 2026-12-04T15:27:54Z (source.commit_epoch).",
     "vendored_deps": true
   },
   "version": "8.12.1"
