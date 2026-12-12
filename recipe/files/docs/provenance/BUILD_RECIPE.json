@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "redis",
-  "image": "readystack/redis:8.12.1-CE-ubuntu24.04-r2",
+  "image": "readystack/redis:8.12.1-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/redis/redis",
@@ -24,8 +24,8 @@
     "install_prefix": "/opt/redis",
     "vendored_deps": true,
     "_build_note": "CORE build only (default `make`, SUBDIRS=src; NOT BUILD_WITH_MODULES=yes -- the Query Engine modules require a network git clone + Rust and are excluded). builder_image is ubuntu:24.04, the same distro as the runtime base (Ubuntu 24.04, gcc 13, glibc 2.39): build-essential (gcc/g++/make/libc6-dev), pkg-config and libssl-dev (for BUILD_TLS=yes) are vendored as build debs and dpkg-installed in the --network=none offline stage, so redis-server links against the same libssl3t64 the runtime installs. ALL of redis's native dependencies (jemalloc 5.3.0, lua 5.1, hiredis, hdr_histogram, fpconv, linenoise, tre, xxhash) are committed UNDER deps/ as source and compiled by the deps/Makefile that `make` invokes -> NO dependency download, the compile is fully offline-capable. dep_bumps does NOT apply to C (no module graph); the CVE-remediation lever here is the FRESH base + the debvendor dist-upgrade of libssl3t64/libc6 (Phase 2). `make install PREFIX=/usr/local` lays down redis-server + redis-cli + redis-benchmark and symlinks redis-check-rdb/redis-check-aof/redis-sentinel into PREFIX/bin. LIVE-VERIFIED: 14MB static-ish ELF redis-server (jemalloc-5.3.0), `Redis server v=8.8.0`, zero-network compile.",
-    "source_date_epoch": 1796829787,
-    "source_date_epoch_provenance": "the time release 8.12.1-CE-ubuntu24.04-r2 was cut (2026-12-09T15:23:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ee35d3c2accb, dated 2026-12-04T15:27:54Z (source.commit_epoch).",
+    "source_date_epoch": 1797067449,
+    "source_date_epoch_provenance": "the time release 8.12.1-CE-ubuntu24.04-r3 was cut (2026-12-12T09:24:09Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ee35d3c2accb, dated 2026-12-04T15:27:54Z (source.commit_epoch).",
     "commit": "ee35d3c2accbd98d304b2720cca576ea4ec88f9f",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1796398074

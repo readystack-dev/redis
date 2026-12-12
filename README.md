@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fredis-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/redis) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/redis)](https://hub.docker.com/r/readystack/redis) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/redis) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fredis-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/redis) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/redis)](https://hub.docker.com/r/readystack/redis)
 
 # Redis: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/redis:8.12.1-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/redis:8.12.1-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [8.12.1-CE-ubuntu24.04-r2](https://github.com/readystack-dev/redis/releases/tag/8.12.1-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/redis:8.12.1-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/redis/tags), manifest digest `sha256:3a2ecf528f7386dcb844041cf00f710c1e441f9f79418418631fe7eb230ab5ea`
+- Release: [8.12.1-CE-ubuntu24.04-r3](https://github.com/readystack-dev/redis/releases/tag/8.12.1-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/redis:8.12.1-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/redis/tags), manifest digest `sha256:468abeebeaf04b7f1a5941bab213acb8fd88a7f55482943c4308ca1e24c85db9`
 - Product page: https://readystack.dev/products/redis
-- Source and build recipe: https://readystack.dev/products/redis/recipe
-- Build trail: https://readystack.dev/products/redis/trail/8.12.1-CE-ubuntu24.04-r2
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=redis
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A busy website keeps querying its main database for the same prod
 
 From the upstream project's own description: https://github.com/redis/redis.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 17 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`redis`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/redis.
-
 Redis is distributed under its upstream licence (AGPL-3.0-only); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [8.12.1-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/redis/releases/tag/8.12.1-CE-ubuntu24.04-r2): `ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.tar.gz` (529.1 MB), SHA-256 `959601a389051ddc2e0fc26515242292b607461e3f2ae519e7d20046764fd860`.
+From the [8.12.1-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/redis/releases/tag/8.12.1-CE-ubuntu24.04-r3): `ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.tar.gz` (529.9 MB), SHA-256 `013b6df9c2902c4afcc6924d63c3adc98a10613e1ab3cc0f1f888c2fda5f90a9`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.tar.gz
-cd 8.12.1-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.tar.gz
+cd 8.12.1-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

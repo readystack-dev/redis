@@ -1,6 +1,6 @@
-# Build kit for `readystack/redis:8.12.1-CE-ubuntu24.04-r2`
+# Build kit for `readystack/redis:8.12.1-CE-ubuntu24.04-r3`
 
-This archive rebuilds the linux/amd64 image `readystack/redis:8.12.1-CE-ubuntu24.04-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:3a2ecf528f7386dcb844041cf00f710c1e441f9f79418418631fe7eb230ab5ea` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/redis:8.12.1-CE-ubuntu24.04-r3` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:edf0dee29b1fa425998e40ff958d5c1adea3fde8a2283200d9755f1a6f2d85b0` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/redis; the product page is https://readystack.dev/products/redis.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.tar.gz    # -p keeps each file's mode
-cd 8.12.1-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.tar.gz    # -p keeps each file's mode
+cd 8.12.1-CE-ubuntu24.04-r3
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/redis/8.12.1-CE-ubuntu24.04-r2/files/ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-redis-8.12.1-CE-ubuntu24.04-r2.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.rebuild.json.sigstore https://readystack.dev/api/kit/redis/8.12.1-CE-ubuntu24.04-r3/files/ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-redis-8.12.1-CE-ubuntu24.04-r3.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
